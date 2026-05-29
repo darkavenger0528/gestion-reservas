@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Compra Exitosa - Gestión Reservas{% endblock %}
+
+{% block content %}
+<div class="container my-5 text-center">
+    <h2>¡Compra exitosa!</h2>
+    <p>Gracias por tu compra.</p>
+    <p><strong>Código de confirmación:</strong> {{ purchase.confirmation_code }}</p>
+    <p><strong>Vuelo:</strong> {{ purchase.flight_number }} ({{ purchase.airline }})</p>
+    <p><strong>Fecha:</strong> {{ purchase.departure_date }}</p>
+    <p><strong>Hora:</strong> {{ purchase.departure_time }}</p>
+    <p><strong>Pasajeros:</strong> {{ purchase.passengers }}</p>
+    <p><strong>Total pagado:</strong> {{ purchase.total_price | price_format }}</p>
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary mt-4">Volver al dashboard</a>
+</div>
+{% endblock %}

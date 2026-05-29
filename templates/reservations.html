@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Mis Reservas - Gestión Reservas{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2>Mis Reservas</h2>
+
+    {% if reservations|length == 0 %}
+        <div class="alert alert-info mt-4">No tienes reservas aún.</div>
+    {% else %}
+    <div class="table-responsive mt-4">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Vuelo</th>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Fecha</th>
+                    <th>Hora Salida</th>
+                    <th>Pasajeros</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in reservations %}
+                <tr>
+                    <td>{{ r.reservation_code }}</td>
+                    <td>{{ r.flight_number }} ({{ r.airline }})</td>
+                    <td>{{ r.origin }}</td>
+                    <td>{{ r.destination }}</td>
+                    <td>{{ r.departure_date }}</td>
+                    <td>{{ r.departure_time }}</td>
+                    <td>{{ r.passengers }}</td>
+                    <td>
+                        {% if r.status == 'reserved' %}
+                            <span class="badge bg-warning text-dark">Reservado</span>
+                        {% elif r.status == 'purchased' %}
+                            <span class="badge bg-success">Comprado</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ r.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('delete_reservation', reservation_id=r.id) }}"
+                            onsubmit="return confirm('¿Seguro que quieres eliminar esta reserva?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+    
+    <div class="mt-4">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Volver al dashboard</a>
+    </div>
+</div>
+{% endblock %}

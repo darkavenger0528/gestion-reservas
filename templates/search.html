@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Buscar Vuelos - Gestión Reservas{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2>Resultados de búsqueda</h2>
+    {% if search_performed and flights|length == 0 %}
+        <div class="alert alert-info mt-4">No se encontraron vuelos para los criterios seleccionados.</div>
+    {% endif %}
+
+    {% if flights|length > 0 %}
+    <div class="table-responsive mt-4">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Vuelo</th>
+                    <th>Aerolínea</th>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Fecha</th>
+                    <th>Hora Salida</th>
+                    <th>Hora Llegada</th>
+                    <th>Precio</th>
+                    <th>Asientos Disponibles</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for flight in flights %}
+                <tr>
+                    <td>{{ flight.flight_number }}</td>
+                    <td>{{ flight.airline }}</td>
+                    <td>{{ flight.origin }}</td>
+                    <td>{{ flight.destination }}</td>
+                    <td>{{ flight.departure_date }}</td>
+                    <td>{{ flight.departure_time }}</td>
+                    <td>{{ flight.arrival_time }}</td>
+                    <td>{{ flight.price | price_format }}</td>
+                    <td>{{ flight.available_seats }}</td>
+                    <td>
+                        <a href="{{ url_for('reserve_flight', flight_id=flight.id) }}" class="btn btn-primary btn-sm">Reservar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+    <div class="mt-4">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Volver a búsqueda</a>
+    </div>
+</div>
+{% endblock %}

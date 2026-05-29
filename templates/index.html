@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Buscar Vuelos - Gestión Reservas{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="hero-content text-center text-white">
+                    <h1 class="display-4 mb-4">
+                        <i class="fas fa-plane me-3"></i>
+                        Encuentra tu vuelo ideal
+                    </h1>
+                    <p class="lead mb-5">Gestión Reservas - donde tus sueños se hacen realidad</p>
+                </div>
+
+                <div class="search-form-card">
+                    <form method="POST" action="{{ url_for('search_flights') }}" class="search-form">
+                        <div class="row g-3">
+
+                            <div class="col-md-3">
+                                <label class="form-label text-primary fw-bold">
+                                    <i class="fas fa-map-marker-alt me-1"></i>Origen
+                                </label>
+                                <select name="origin" class="form-select form-select-lg" required>
+                                    <option value="">Selecciona ciudad</option>
+                                    {% for city in cities_origin %}
+                                        <option value="{{ city.origin }}">{{ city.origin }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label text-primary fw-bold">
+                                    <i class="fas fa-map-marker-alt me-1"></i>Destino
+                                </label>
+                                <select name="destination" class="form-select form-select-lg" required>
+                                    <option value="">Selecciona ciudad</option>
+                                    {% for city in cities_destination %}
+                                        <option value="{{ city.destination }}">{{ city.destination }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-2">
+                                <label class="form-label text-primary fw-bold">
+                                    <i class="fas fa-calendar me-1"></i>Fecha
+                                </label>
+                                <input type="date" name="departure_date" class="form-control form-control-lg" required />
+                            </div>
+
+                            <div class="col-md-2">
+                                <label class="form-label text-primary fw-bold">
+                                    <i class="fas fa-sort me-1"></i>Ordenar por
+                                </label>
+                                <select name="sort_by" class="form-select form-select-lg">
+                                    <option value="departure_time">Horario</option>
+                                    <option value="price">Precio</option>
+                                    <option value="airline">Aerolínea</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 search-btn">
+                                    <i class="fas fa-search me-2"></i>Buscar
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección de características -->
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-4 text-center">
+            <div class="feature-card">
+                <i class="fas fa-shield-alt feature-icon text-primary"></i>
+                <h4 class="mt-3">Seguro y Confiable</h4>
+                <p>Tu información está protegida con los más altos estándares de seguridad.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+            <div class="feature-card">
+                <i class="fas fa-clock feature-icon text-success"></i>
+                <h4 class="mt-3">Búsqueda Rápida</h4>
+                <p>Encuentra vuelos disponibles en tiempo real con nuestra tecnología avanzada.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+            <div class="feature-card">
+                <i class="fas fa-headset feature-icon text-info"></i>
+                <h4 class="mt-3">Soporte 24/7</h4>
+                <p>Nuestro equipo está disponible las 24 horas para ayudarte con tu reserva.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

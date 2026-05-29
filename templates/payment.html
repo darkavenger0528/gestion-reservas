@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Confirmar Pago{% endblock %}
+{% block content %}
+<div class="pago-container" style="max-width:500px; margin:auto; background:#fff; box-shadow:0 2px 10px #0001; border-radius:12px; padding:2rem;">
+    <h2 style="color:#1573e6;">Confirmar Pago de Reserva</h2>
+    <div class="flight-summary" style="margin-bottom:2rem;">
+        <p><strong>Vuelo:</strong> {{ reservation.flight_number }} <span style="font-size: 0.9em;">({{ reservation.airline }})</span></p>
+        <p><strong>Ruta:</strong> {{ reservation.origin }} &rarr; <strong>{{ reservation.destination }}</strong></p>
+        <p>
+            <strong>Fecha:</strong> {{ reservation.departure_date }}<br>
+            <strong>Hora:</strong> {{ reservation.departure_time }}
+        </p>
+        <p style="font-size:1.2em;"><strong>Total a pagar:</strong> {{ reservation.total_price | price_format }}</p>
+    </div>
+    <form method="POST" autocomplete="off">
+        <div style="margin-bottom:1em;">
+            <label for="card_holder" style="display:block;">Nombre del Titular</label>
+            <input type="text" name="card_holder" required style="width: 100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+        </div>
+        <div style="margin-bottom:1em;">
+            <label for="card_number" style="display:block;">Número de tarjeta</label>
+            <input type="text" name="card_number" pattern="\d{12}" maxlength="12" minlength="12" required 
+                   style="width: 100%; padding:8px; border-radius:4px; border:1px solid #ccc;" title="Ingresa los 12 dígitos numéricos de la tarjeta">
+        </div>
+        <div style="margin-bottom:1em;">
+            <label for="expiry_date" style="display:block;">Fecha vencimiento (MM/AA)</label>
+            <input type="text" name="expiry_date" pattern="^(0[1-9]|1[0-2])\/\d{2}$" maxlength="5" minlength="5" required 
+                   style="width: 100%; padding:8px; border-radius:4px; border:1px solid #ccc;" title="Formato MM/AA">
+        </div>
+        <div style="margin-bottom:1em;">
+            <label for="cvv" style="display:block;">CVV</label>
+            <input type="text" name="cvv" pattern="\d{3}" maxlength="3" minlength="3" required 
+                   style="width: 100%; padding:8px; border-radius:4px; border:1px solid #ccc;" title="CVV de 3 dígitos">
+        </div>
+        <button type="submit" style="width:100%; background:#1573e6; color:#fff; 
+            padding:10px 0; border:none; border-radius:5px; font-size:1.05em; font-weight:600;">
+            Confirmar Pago
+        </button>
+    </form>
+</div>
+{% endblock %}

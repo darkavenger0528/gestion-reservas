@@ -1,0 +1,22 @@
+Inicio
+Solo ejecute en el Visual
+
+Antes de todo
+1. DEPENDENCIAS
+cd "C:\Users\DANILO\Downloads\Reservas"
+venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install Flask Flask-Mail
+pip install sendgrid
+
+
+ya después puede cerrar eso y solo ejecutar desde el visual estudio 
+
+el link de la pagina web esta en el chat con Jeyder
+
+
+Este es el correo desde donde se envían las confirmaciones
+gestionreservas7@gmail.com
+123456789qwertyuiop.
+
+

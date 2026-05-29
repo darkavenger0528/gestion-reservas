@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Gestión Reservas{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">Bienvenido, {{ session.user_name }}</h2>
+    <p class="lead">Este es tu panel de control donde puedes ver un resumen de tus reservas.</p>
+
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="feature-card text-center">
+                <i class="fas fa-ticket-alt feature-icon"></i>
+                <h4>Reservas totales</h4>
+                <p class="display-6">{{ reservations_count }}</p>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h4>Reservas recientes</h4>
+            <table class="table table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Código de Reserva</th>
+                        <th>Vuelo</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reserva in recent_reservations %}
+                    <tr>
+                        <td>{{ reserva.reservation_code }}</td>
+                        <td>{{ reserva.flight_number }} - {{ reserva.airline }}</td>
+                        <td>{{ reserva.departure_date }}</td>
+                        <td>{{ reserva.departure_time }}</td>
+                        <td>
+                            {% if reserva.status == 'reserved' %}
+                                <span class="badge bg-warning text-dark">Reservado</span>
+                            {% elif reserva.status == 'purchased' %}
+                                <span class="badge bg-success">Comprado</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ reserva.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('delete_reservation', reservation_id=reserva.id) }}"
+                                  onsubmit="return confirm('¿Seguro que quieres eliminar esta reserva?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center">No hay reservas recientes</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

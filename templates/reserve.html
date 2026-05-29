@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Reservar Vuelo - Gestión Reservas{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2>Reservar vuelo {{ flight.flight_number }} - {{ flight.origin }} a {{ flight.destination }}</h2>
+    <p><strong>Fecha:</strong> {{ flight.departure_date }} | <strong>Hora:</strong> {{ flight.departure_time }}</p>
+    <p><strong>Precio por pasajero:</strong> {{ flight.price | price_format }}</p>
+    <p><strong>Asientos disponibles:</strong> {{ flight.available_seats }}</p>
+
+    <form method="POST" class="mt-4">
+        <div class="mb-3">
+            <label for="passengers" class="form-label">Número de pasajeros</label>
+            <input type="number" min="1" max="{{ flight.available_seats }}" id="passengers" name="passengers" value="1" class="form-control" required>
+            <div class="form-text">Máximo {{ flight.available_seats }} pasajeros</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Confirmar reserva</button>
+    </form>
+
+    <div class="mt-4">
+        <a href="{{ url_for('search_flights') }}" class="btn btn-secondary">Volver a resultados</a>
+    </div>
+</div>
+{% endblock %}
